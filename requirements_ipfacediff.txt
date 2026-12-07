@@ -1,0 +1,30 @@
+# IP-FaceDiff (TokenFlowベース) 実行環境
+# Python 3.10 / CUDA 12.1 ビルドのPyTorch (RTX 2080 Ti, sm_75 対応)
+--extra-index-url https://download.pytorch.org/whl/cu121
+torch==2.1.2+cu121
+torchvision==0.16.2+cu121
+# TokenFlowの注意機構パッチがdiffusers内部APIに依存するため，当時の版に固定
+diffusers==0.21.4
+transformers==4.33.3
+huggingface_hub==0.20.3
+accelerate==0.24.1
+safetensors==0.4.5
+# 動画入出力 (torchvision.io.read_video/write_video が利用)
+av==12.3.0
+kornia==0.7.1
+numpy==1.26.4
+pillow==10.4.0
+opencv-python==4.9.0.80
+pyyaml==6.0.2
+ftfy==6.2.3
+tqdm==4.66.5
+gdown==5.2.0
+# preprocess.py が import する dlib (ビルド済みwheel)
+dlib-bin==19.24.6
+# 評価・可視化
+matplotlib==3.9.2
+# Jupyter / テスト
+ipykernel==6.29.5
+jupyter==1.1.1
+nbconvert==7.16.4
+pytest==8.3.3
